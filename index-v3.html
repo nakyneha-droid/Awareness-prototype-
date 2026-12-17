@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Human Firewall Initiative | By K. NEHA RANI</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #090d16; color: #f8fafc; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 16px; }
+    .phone { width: 100%; max-width: 440px; background: #111827; border: 2px solid #334155; border-radius: 26px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.85); }
+    .top { background: #090d16; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: #94a3b8; border-bottom: 1px solid #334155; }
+    .proto-pill { background: rgba(245,158,11,0.18); color: #fbbf24; padding: 2px 8px; border-radius: 99px; font-weight: 700; border: 1px solid rgba(245,158,11,0.4); }
+    .head { background: linear-gradient(180deg, #1e293b 0%, #111827 100%); padding: 18px 16px 14px; text-align: center; border-bottom: 1px solid #334155; }
+    .badge { display: inline-block; background: rgba(56,189,248,0.15); color: #38bdf8; font-size: 11px; font-weight: 800; padding: 4px 12px; border-radius: 99px; margin-bottom: 6px; letter-spacing: 0.6px; border: 1px solid rgba(56,189,248,0.35); }
+    .head h1 { font-size: 19px; color: #fff; letter-spacing: 0.2px; }
+    .head .founder { font-size: 13px; color: #38bdf8; font-weight: 700; margin-top: 4px; }
+    .head p { font-size: 11.5px; color: #94a3b8; margin-top: 3px; line-height: 1.4; }
+    .stats-strip { display: flex; justify-content: space-around; background: #0f172a; padding: 8px 12px; border-bottom: 1px solid #334155; font-size: 11.5px; }
+    .stats-strip span b { color: #22c55e; font-size: 13px; }
+    .research-note { background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.28); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; font-size: 12px; line-height: 1.45; color: #bae6fd; }
+    .box { padding: 18px; }
+    .hide { display: none !important; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 15px; margin-bottom: 14px; }
+    .card h2 { font-size: 15.5px; color: #38bdf8; margin-bottom: 8px; }
+    .card p { font-size: 13.5px; line-height: 1.5; color: #cbd5e1; margin-bottom: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { background: #0f172a; border: 1px solid #334155; font-size: 11.5px; padding: 4px 9px; border-radius: 8px; }
+    label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 5px; }
+    input, textarea, select { width: 100%; background: #0f172a; border: 1px solid #334155; color: #fff; padding: 10px; border-radius: 10px; font-size: 13.5px; margin-bottom: 11px; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 8px; }
+    .blue { background: #38bdf8; color: #090d16; }
+    .green { background: #22c55e; color: #052e16; }
+    .gold { background: #f59e0b; color: #090d16; }
+    .dark { background: transparent; border: 1px solid #334155; color: #f8fafc; }
+    .row { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; margin-bottom: 10px; }
+    .app { background: #0f172a; border: 1px solid #334155; border-radius: 14px; overflow: hidden; margin-bottom: 12px; }
+    .abar { padding: 9px 14px; font-size: 12.5px; font-weight: 700; display: flex; justify-content: space-between; }
+    .wa { background: #065f46; } .vid { background: #1e3a8a; } .call { background: #7f1d1d; }
+    .abody { padding: 14px; font-size: 13.5px; line-height: 1.5; }
+    .bub { background: #1e293b; padding: 11px; border-radius: 10px; border-left: 3px solid #f59e0b; margin-bottom: 8px; }
+    .warn { background: #090d16; border: 1px dashed #ef4444; padding: 9px; border-radius: 8px; font-size: 12px; color: #fca5a5; }
+    .opt { width: 100%; text-align: left; background: #1e293b; border: 1px solid #334155; color: #fff; padding: 11px 13px; border-radius: 11px; font-size: 13.5px; margin-bottom: 8px; cursor: pointer; }
+    .opt:hover { border-color: #38bdf8; }
+    .fb { border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 13px; line-height: 1.5; white-space: pre-line; }
+    .ok { background: rgba(34,197,94,0.15); border: 1px solid #22c55e; color: #dcfce7; }
+    .no { background: rgba(239,68,68,0.15); border: 1px solid #ef4444; color: #fee2e2; }
+
+    /* Free Official Certificate Styling */
+    .cert { background: linear-gradient(145deg, #0f172a 0%, #172554 100%); border: 2px solid #fbbf24; border-radius: 16px; padding: 18px 14px; text-align: center; margin-bottom: 12px; position: relative; }
+    .cert-top { font-size: 10.5px; color: #fbbf24; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; }
+    .cert h3 { color: #fff; font-size: 16px; margin-top: 4px; letter-spacing: 0.5px; }
+    .cert-sub { font-size: 11.5px; color: #93c5fd; margin-top: 4px; }
+    .cname { font-size: 22px; font-weight: 800; margin: 8px 0 4px; color: #38bdf8; text-transform: capitalize; }
+    .crole { font-size: 11.5px; color: #cbd5e1; margin-bottom: 8px; }
+    .pill { display: inline-block; background: rgba(34,197,94,0.2); color: #4ade80; border: 1px solid #22c55e; padding: 4px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 700; margin-bottom: 8px; }
+    .cert-meta { display: flex; justify-content: space-between; font-size: 10.5px; color: #94a3b8; border-top: 1px dashed #334155; padding-top: 8px; margin-top: 10px; text-align: left; }
+    .cert-sign { text-align: right; color: #f8fafc; }
+    .rules { text-align: left; background: rgba(15,23,42,0.85); padding: 10px; border-radius: 10px; font-size: 11.5px; margin-top: 8px; line-height: 1.5; color: #e2e8f0; }
+
+    /* Live Participant Wall & Tracker */
+    .log-item { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 9px 11px; margin-top: 7px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .log-left b { color: #38bdf8; display: block; font-size: 12.5px; }
+    .log-left span { color: #94a3b8; font-size: 11px; }
+    .log-badge { background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid #22c55e; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+
+    .tip { background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 12.5px; white-space: pre-line; }
+    .alert { background: rgba(245,158,11,0.15); border: 1px solid #f59e0b; color: #fef3c7; padding: 10px; border-radius: 10px; font-size: 12px; text-align: center; margin-top: 10px; }
+    .foot { text-align: center; padding: 12px; font-size: 11px; color: #94a3b8; border-top: 1px solid #334155; background: #090d16; line-height: 1.45; }
+    .admin-link { color: #38bdf8; text-decoration: underline; cursor: pointer; font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="phone">
+  <div class="top">
+    <span class="proto-pill">RESEARCH PROTOTYPE</span>
+    <span>🚨 Helpline: 1930</span>
+  </div>
+  <div class="head">
+    <div class="badge">THE HUMAN FIREWALL INITIATIVE</div>
+    <h1>Cyber Scam &amp; Safety Simulator</h1>
+    <div class="founder">By K. NEHA RANI</div>
+    <p>Cybersecurity &amp; Behavioural Research • Free Public Awareness Prototype</p>
+  </div>
+  <div class="stats-strip">
+    <span>👥 Participants: <b id="totalCount">128</b></span>
+    <span>🎓 Free Certificates Issued: <b id="certCount">128</b></span>
+  </div>
+
+  <div id="s1" class="box">
+    <div class="research-note">
+      🔬 <strong>Research &amp; Awareness Initiative:</strong> Developed by <strong>K. NEHA RANI</strong> under <em>The Human Firewall Initiative</em>. Every participant receives a <strong>Free Digital Awareness Certificate</strong> upon completing the 3-step scam simulation.
+    </div>
+
+    <div class="card">
+      <h2>Can you spot today's latest cyber scams?</h2>
+      <p>Scammers hack human fear and urgency more than technology. Test 3 real-world fraud scenarios and claim your free certificate.</p>
+      <div class="tags">
+        <span class="tag">📲 Fake Govt APK</span>
+        <span class="tag">📹 Digital Arrest Call</span>
+        <span class="tag">🎙️ AI Voice Cloning</span>
+      </div>
+    </div>
+
+    <label for="uname">Full Name (Printed on Free Certificate) *</label>
+    <input type="text" id="uname" placeholder="e.g., Aarav Sharma" />
+
+    <label for="ucity">City / Institution / Role (Optional)</label>
+    <input type="text" id="ucity" placeholder="e.g., Bhilai / Student / Professional" />
+
+    <button type="button" class="btn blue" id="startBtn">Start Free Simulation &amp; Get Certificate →</button>
+    <button type="button" class="btn dark" id="viewLogBtn">📊 View Participant Tracker &amp; Logs</button>
+
+    <div class="alert">🚨 Victim of cyber fraud? Dial 1930 immediately or report at cybercrime.gov.in.</div>
+  </div>
+
+  <div id="s2" class="box hide">
+    <div class="row"><span id="step">Scenario 1 of 3</span><span id="sc">Score: 0/3</span></div>
+    <div class="app">
+      <div id="abar" class="abar wa"><span id="atitle">WhatsApp • Alert</span><span>⚠️ Simulation</span></div>
+      <div class="abody"><div id="amsg" class="bub"></div><div id="aatt" class="warn"></div></div>
+    </div>
+    <div id="opts"></div>
+    <div id="fb" class="hide"></div>
+    <button type="button" id="nbtn" class="btn blue hide">Next Scenario →</button>
+  </div>
+
+  <div id="s3" class="box hide">
+    <div class="cert" id="certBox">
+      <div class="cert-top">THE HUMAN FIREWALL INITIATIVE • FREE AWARENESS CREDENTIAL</div>
+      <h3>🛡️ Certificate of Cyber Awareness</h3>
+      <div class="cert-sub">This is proudly awarded to</div>
+      <div class="cname" id="cname">Cyber Defender</div>
+      <div class="crole" id="crole">Community Participant</div>
+      <div class="pill" id="cpill">Score: 3/3 • Human Firewall Aware</div>
+      <p style="font-size:11.5px;color:#cbd5e1;">For completing the interactive Cyber Scam Detection &amp; Digital Resilience Prototype designed for public cyber awareness.</p>
+      <div class="rules">
+        <strong>Key Cyber Defense Takeaways:</strong><br/>
+        • Never install .apk files sent via WhatsApp or SMS.<br/>
+        • There is no Digital Arrest under Indian law—verify on CBI ABHAY portal.<br/>
+        • Use a Family Safe Word against AI voice cloning scams.
+      </div>
+      <div class="cert-meta">
+        <div>
+          Cert ID: <strong id="cid" style="color:#38bdf8;">HFI-2026-101</strong><br/>
+          Date: <span id="cdate"></span>
+        </div>
+        <div class="cert-sign">
+          <strong>K. NEHA RANI</strong><br/>
+          Founder, The Human Firewall Initiative
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="btn gold" id="dlCertBtn">⬇️ Download Free Certificate Image</button>
+    <button type="button" class="btn green" id="copyBtn">📋 Copy Share Message (WhatsApp / LinkedIn)</button>
+    <p id="cstat" style="font-size:12px;color:#4ade80;text-align:center;margin-bottom:8px;"></p>
+
+    <div class="card" style="margin-top:8px;">
+      <h2>💬 Research Feedback &amp; Community Safety Tips</h2>
+      <p style="font-size:12px;">Share your feedback on this awareness prototype or post a scam alert:</p>
+      <select id="frat">
+        <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐ Very Realistic &amp; Helpful</option>
+        <option value="⭐⭐⭐⭐">⭐⭐⭐⭐ Great Awareness Tool</option>
+        <option value="⭐⭐⭐">⭐⭐⭐ Good</option>
+      </select>
+      <textarea id="ftxt" rows="2" placeholder="Write your feedback or safety tip..."></textarea>
+      <button type="button" id="tipBtn" class="btn blue">Submit Feedback &amp; Tip</button>
+      <div id="clist">
+        <div class="tip">⭐⭐⭐⭐⭐ • Priya M. (Student)
+"My father received a fake RTO challan APK yesterday—this awareness prototype helped us spot it immediately!"</div>
+        <div class="tip">⭐⭐⭐⭐⭐ • Rahul K. (Bank Staff)
+"The digital arrest video call scenario feels so real. Every family group should try this."</div>
+      </div>
+    </div>
+
+    <button type="button" class="btn dark" id="viewLogBtn2">📊 View All Participants List</button>
+    <button type="button" class="btn dark" id="rstBtn">🔄 Restart Prototype</button>
+  </div>
+
+  <!-- SCREEN 4: PARTICIPANT TRACKER (FOR K. NEHA RANI) -->
+  <div id="s4" class="box hide">
+    <div class="card">
+      <h2>📊 Live Participant &amp; Certificate Tracker</h2>
+      <p style="font-size:12px;">Participants who completed <strong>The Human Firewall Initiative</strong> prototype on this browser + sample cohort log. Export CSV anytime for your research records.</p>
+      <button type="button" class="btn green" id="exportCsvBtn">📥 Export Participant Report (CSV)</button>
+      <div id="participantList"></div>
+    </div>
+    <button type="button" class="btn blue" id="backHomeBtn">← Back to Simulator</button>
+  </div>
+
+  <div class="foot">
+    <strong>The Human Firewall Initiative</strong> • By <strong>K. NEHA RANI</strong><br/>
+    Research Prototype for Public Cyber Awareness &amp; Digital Resilience<br/>
+    <span class="admin-link" id="footLogLink">View Participant Tracker</span>
+  </div>
+</div>
+
+<canvas id="certCanvas" width="900" height="580" style="display:none;"></canvas>
+
+<script>
+var data = [
+  {
+    bar: "wa",
+    title: "WhatsApp • PM-Kisan / RTO E-Challan",
+    msg: "URGENT NOTICE: Your vehicle has a pending ₹2,500 e-Challan. Verify before 8:00 PM today or your driving license will be suspended. Install the official app below to check status.",
+    att: "📦 RTO_eChallan_Verify.apk (4.2 MB) • Tap to Install",
+    opts: [
+      { t: "Download and install the .apk file immediately to check the challan", ok: false, f: "⚠️ Trap Alert! This is a malicious Android APK. Installing it gives hackers access to your SMS and banking OTPs.\n\nRed Flags:\n• Unverified .apk file on WhatsApp\n• Artificial urgency & fear of license suspension\n• Bypassing official .gov.in websites" },
+      { t: "Delete the file and verify directly on the official parivahan.gov.in portal", ok: true, f: "✅ Smart Move! Government agencies never send .apk files over WhatsApp. Always verify on official .gov.in portals.\n\nDefense Used:\n• Zero-trust verification\n• Official .gov.in source check" }
+    ]
+  },
+  {
+    bar: "vid",
+    title: "Video Call • CBI / Data Protection Officer",
+    msg: "VIDEO CALL: A person in police uniform says—'Drugs were found in a parcel linked to your Aadhaar. You are under Digital Arrest. Do not disconnect or tell anyone, and transfer ₹45,000 for RBI verification.'",
+    att: "🛑 Warning: Stay on camera & do not inform family",
+    opts: [
+      { t: "Disconnect the call, report on 1930, and check CBI's ABHAY verification portal", ok: true, f: "✅ Spot On! There is no 'Digital Arrest' under Indian law. Police or CBI never demand money over video calls.\n\nRed Flags Spotted:\n• Isolation tactic (forbidding family contact)\n• Fake arrest threat & urgent money demand" },
+      { t: "Transfer the money out of fear to avoid getting arrested", ok: false, f: "⚠️ Trap Alert! Scammers use fake uniforms and studio backdrops to trigger panic. Never transfer money under coercion.\n\nRed Flags:\n• Fear-based psychological manipulation\n• Fake RBI verification account" }
+    ]
+  },
+  {
+    bar: "call",
+    title: "Voice Call • Unknown Number (+91-98XXXXXXX)",
+    msg: "PANIC CALL: A voice sounding identical to your sibling/friend says—'I just met with an accident, police took my phone, send ₹15,000 via UPI to this number right now, I will explain later!'",
+    att: "🔊 Voice Match: 96% Similar (AI Cloned Audio)",
+    opts: [
+      { t: "Send ₹15,000 immediately via UPI because the voice sounds exact", ok: false, f: "⚠️ Trap Alert! AI voice cloning tools can replicate anyone's voice using just 3–5 seconds of audio from social media.\n\nRed Flags:\n• Emergency money request from an unknown number\n• Pressure to act fast without verifying" },
+      { t: "Hang up, call their saved number directly, and ask for your Family Safe Word", ok: true, f: "✅ Well Done! Always call back on their saved number and verify identity using a pre-decided Family Safe Word.\n\nDefense Used:\n• Out-of-band callback verification\n• Secret Safe Word confirmation" }
+    ]
+  }
+];
+
+var defaultLogs = [
+  { name: "Priya Mishra", city: "Bhilai • Student", score: "3/3", certId: "HFI-2026-126", date: "17 Dec 2026" },
+  { name: "Rahul Verma", city: "Durg • Banking", score: "3/3", certId: "HFI-2026-127", date: "17 Dec 2026" },
+  { name: "Ananya Singh", city: "Raipur • Educator", score: "2/3", certId: "HFI-2026-128", date: "17 Dec 2026" }
+];
+
+function getLogs() {
+  try {
+    var saved = localStorage.getItem("hfi_participants_v1");
+    if (saved) return JSON.parse(saved);
+  } catch (e) {}
+  return defaultLogs.slice();
+}
+
+function saveLogs(logs) {
+  try {
+    localStorage.setItem("hfi_participants_v1", JSON.stringify(logs));
+  } catch (e) {}
+}
+
+function updateCounters() {
+  var logs = getLogs();
+  var total = 125 + logs.length;
+  document.getElementById("totalCount").innerText = total;
+  document.getElementById("certCount").innerText = total;
+}
+
+var idx = 0, score = 0, uname = "Cyber Defender", ucity = "Awareness Participant", done = false, currentCertId = "", currentDateStr = "";
+
+function showScreen(id) {
+  ["s1", "s2", "s3", "s4"].forEach(function(s) {
+    document.getElementById(s).className = (s === id) ? "box" : "box hide";
+  });
+}
+
+function load() {
+  done = false;
+  var d = data[idx];
+  document.getElementById("step").innerText = "Scenario " + (idx + 1) + " of " + data.length;
+  document.getElementById("sc").innerText = "Score: " + score + "/" + data.length;
+  document.getElementById("abar").className = "abar " + d.bar;
+  document.getElementById("atitle").innerText = d.title;
+  document.getElementById("amsg").innerText = d.msg;
+  document.getElementById("aatt").innerText = d.att;
+
+  var odiv = document.getElementById("opts");
+  odiv.innerHTML = "";
+  for (var i = 0; i < d.opts.length; i++) {
+    (function(i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.innerText = d.opts[i].t;
+      b.onclick = function() { pick(i); };
+      odiv.appendChild(b);
+    })(i);
+  }
+  document.getElementById("fb").className = "hide";
+  document.getElementById("nbtn").className = "btn blue hide";
+}
+
+function pick(i) {
+  if (done) return;
+  done = true;
+  var o = data[idx].opts[i];
+  if (o.ok) score++;
+  document.getElementById("sc").innerText = "Score: " + score + "/" + data.length;
+  var fdiv = document.getElementById("fb");
+  fdiv.className = "fb " + (o.ok ? "ok" : "no");
+  fdiv.innerText = o.f;
+  var nb = document.getElementById("nbtn");
+  nb.innerText = idx < data.length - 1 ? "Next Scenario →" : "Claim Free Certificate 🏆";
+  nb.className = "btn blue";
+}
+
+document.getElementById("startBtn").onclick = function() {
+  var v = document.getElementById("uname").value.trim();
+  var c = document.getElementById("ucity").value.trim();
+  uname = v ? v : "Cyber Defender";
+  ucity = c ? c : "Public Awareness Participant";
+  idx = 0; score = 0;
+  showScreen("s2");
+  load();
+};
+
+document.getElementById("nbtn").onclick = function() {
+  idx++;
+  if (idx < data.length) {
+    load();
+  } else {
+    var logs = getLogs();
+    var num = 126 + logs.length;
+    currentCertId = "HFI-2026-" + num;
+    var now = new Date();
+    currentDateStr = now.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+
+    logs.unshift({
+      name: uname,
+      city: ucity,
+      score: score + "/" + data.length,
+      certId: currentCertId,
+      date: currentDateStr
+    });
+    saveLogs(logs);
+    updateCounters();
+
+    document.getElementById("cname").innerText = uname;
+    document.getElementById("crole").innerText = ucity;
+    document.getElementById("cpill").innerText = "Score: " + score + "/" + data.length + " • Human Firewall Aware";
+    document.getElementById("cid").innerText = currentCertId;
+    document.getElementById("cdate").innerText = currentDateStr;
+    showScreen("s3");
+  }
+};
+
+document.getElementById("dlCertBtn").onclick = function() {
+  var canvas = document.getElementById("certCanvas");
+  var ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#0f172a";
+  ctx.fillRect(0, 0, 900, 580);
+
+  ctx.strokeStyle = "#fbbf24";
+  ctx.lineWidth = 8;
+  ctx.strokeRect(20, 20, 860, 540);
+
+  ctx.strokeStyle = "#38bdf8";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(34, 34, 832, 512);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#fbbf24";
+  ctx.font = "bold 18px sans-serif";
+  ctx.fillText("THE HUMAN FIREWALL INITIATIVE • FREE AWARENESS CREDENTIAL", 450, 88);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 36px sans-serif";
+  ctx.fillText("Certificate of Cyber Awareness", 450, 140);
+
+  ctx.fillStyle = "#93c5fd";
+  ctx.font = "18px sans-serif";
+  ctx.fillText("This free awareness certificate is proudly awarded to", 450, 190);
+
+  ctx.fillStyle = "#38bdf8";
+  ctx.font = "bold 44px sans-serif";
+  ctx.fillText(uname, 450, 250);
+
+  ctx.fillStyle = "#cbd5e1";
+  ctx.font = "18px sans-serif";
+  ctx.fillText(ucity + "  |  Score: " + score + "/" + data.length, 450, 290);
+
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "17px sans-serif";
+  ctx.fillText("For successfully completing the interactive Cyber Scam & Digital Safety Simulation", 450, 345);
+  ctx.fillText("Research Prototype built for Public Cyber Awareness & Digital Resilience.", 450, 372);
+
+  ctx.strokeStyle = "#334155";
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(80, 425);
+  ctx.lineTo(820, 425);
+  ctx.stroke();
+
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#94a3b8";
+  ctx.font = "16px sans-serif";
+  ctx.fillText("Certificate ID: " + currentCertId, 85, 468);
+  ctx.fillText("Issued Date: " + currentDateStr + " (Free Public Issue)", 85, 495);
+
+  ctx.textAlign = "right";
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 20px sans-serif";
+  ctx.fillText("K. NEHA RANI", 815, 468);
+  ctx.fillStyle = "#38bdf8";
+  ctx.font = "15px sans-serif";
+  ctx.fillText("Founder, The Human Firewall Initiative", 815, 495);
+
+  var link = document.createElement("a");
+  link.download = "Human_Firewall_Certificate_" + uname.replace(/\s+/g, "_") + ".png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+};
+
+document.getElementById("copyBtn").onclick = function() {
+  var msg = "🛡️ I just earned my Free Certificate of Cyber Awareness from *The Human Firewall Initiative* (by K. NEHA RANI) with a score of " + score + "/" + data.length + "!\n\nTest yourself on this Research Prototype against Fake Govt APKs, Digital Arrest calls, and AI Voice Cloning:\n" + window.location.href + "\n\n🚨 Cyber Fraud Helpline: 1930";
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(msg).then(function() {
+      document.getElementById("cstat").innerText = "✅ Copied! Paste it on WhatsApp or LinkedIn to share.";
+    });
+  }
+};
+
+document.getElementById("tipBtn").onclick = function() {
+  var r = document.getElementById("frat").value;
+  var t = document.getElementById("ftxt").value.trim();
+  if (!t) return;
+  var div = document.createElement("div");
+  div.className = "tip";
+  div.innerText = r + " • " + uname + '\n"' + t + '"';
+  var list = document.getElementById("clist");
+  list.insertBefore(div, list.firstChild);
+  document.getElementById("ftxt").value = "";
+};
+
+function renderLogs() {
+  var logs = getLogs();
+  var container = document.getElementById("participantList");
+  container.innerHTML = "";
+  logs.forEach(function(item) {
+    var row = document.createElement("div");
+    row.className = "log-item";
+    row.innerHTML = '<div class="log-left"><b>' + item.name + '</b><span>' + item.city + ' • ' + item.certId + ' (' + item.date + ')</span></div><div class="log-badge">Score ' + item.score + '</div>';
+    container.appendChild(row);
+  });
+  showScreen("s4");
+}
+
+document.getElementById("viewLogBtn").onclick = renderLogs;
+document.getElementById("viewLogBtn2").onclick = renderLogs;
+document.getElementById("footLogLink").onclick = renderLogs;
+document.getElementById("backHomeBtn").onclick = function() { showScreen("s1"); };
+document.getElementById("rstBtn").onclick = function() { showScreen("s1"); };
+
+document.getElementById("exportCsvBtn").onclick = function() {
+  var logs = getLogs();
+  var csv = "Name,City_Role,Score,Certificate_ID,Date\n";
+  logs.forEach(function(l) {
+    csv += '"' + l.name + '","' + l.city + '","' + l.score + '","' + l.certId + '","' + l.date + '"\n';
+  });
+  var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "Human_Firewall_Participants_K_Neha_Rani.csv";
+  a.click();
+};
+
+updateCounters();
+</script>
+</body>
+</html>
